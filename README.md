@@ -1,6 +1,6 @@
-# 🏞️ Scene-Scout
+# 🏛️ Landmark-Detection
 
-Scene-Scout is a landscape detection app that identifies the type of scenery in a photo, such as a **mountain, forest, sea or desert**. It uses transfer learning with **MobileNetV2** in TensorFlow/Keras.
+Scene-Scout is a landmark recognition project that identifies landmarks in photos using **VGG19** in TensorFlow/Keras.
 
 ---
 
@@ -8,29 +8,31 @@ Scene-Scout is a landscape detection app that identifies the type of scenery in 
 
 ```
 Scene-Scout/
-├── .gitignore
 ├── README.md
-├── requirements.txt        # Python dependencies
-├── app.py                  # Web interface (entry point)
-├── src/
-│   ├── train.py            # Train the model
-│   ├── predict.py          # Classify a single image
-│   └── preprocess.py       # Load and augment images
-├── models/                 # Saved model (gitignored)
-└── data/                   # Dataset (gitignored)
-    ├── train/              # mountain/ forest/ sea/ desert/
-    └── val/                # mountain/ forest/ sea/ desert/
+├── requirements.txt              # Python dependencies
+├── Landmark_2000_VGG19.ipynb     # Main notebook
+├── train.csv                     # Your source file (add locally)
+├── train_2000.csv                # Created by the notebook
+└── <image folders>/              # Your local JPG images
 ```
 
 ## 🔹 File Descriptions
 
 | File | Purpose |
 |------|---------|
-| `app.py` | Streamlit app to upload a photo and see the prediction |
-| `src/train.py` | Trains and saves the classifier |
-| `src/predict.py` | Predicts the landscape type of one image |
-| `src/preprocess.py` | Resizes, normalizes and augments images |
+| `Landmark_2000_VGG19.ipynb` | Creates the 2000-row subset and runs the VGG19 workflow |
+| `train.csv` | Source file with image IDs and labels |
+| `train_2000.csv` | 2000-row subset generated from `train.csv` |
 | `requirements.txt` | Lists the required libraries |
+
+---
+
+## ⚠️ Important
+
+- This project generates `train_2000.csv` from your own `train.csv` and local JPG images.
+- The actual 2000-row CSV cannot be generated without the source `train.csv` and local image-ID mapping.
+- Open `Landmark_2000_VGG19.ipynb` in the same folder as your `train.csv` and image folders, then run the cells.
+- The notebook will create `train_2000.csv` automatically.
 
 ---
 
@@ -48,55 +50,41 @@ pip install -r requirements.txt
 
 ```
 tensorflow
+pandas
 numpy
 pillow
-streamlit
+jupyter
 ```
 
 ---
 
 ## ⚙️ How to Run Locally
 
-**Train the model**
+1. Place `train.csv` and your image folders next to the notebook.
+2. Start Jupyter:
 
 ```bash
-python src/train.py --data data --epochs 10
+jupyter notebook Landmark_2000_VGG19.ipynb
 ```
 
-**Classify an image**
-
-```bash
-python src/predict.py --image path/to/landscape.jpg
-```
-
-**Run the web app**
-
-```bash
-streamlit run app.py
-```
-
-🧩 **Note:** Add your dataset to `data/` and train the model before predicting.
+3. Run all cells in order.
 
 ---
 
 ## 💡 Features
 
-- Classification of four landscape types
-- Confidence score for each prediction
-- Transfer learning with MobileNetV2
-- Image augmentation
-- Simple upload-and-predict interface
+- Automatic creation of a 2000-row training subset
+- Landmark classification with VGG19
+- Notebook-based workflow
 
 ## 🚧 Future Scope
 
-- More landscape categories
-- Multiple labels for mixed scenes
-- Mobile app version
+- Training on more images and landmarks
+- Web interface for photo uploads
 
 ---
 
 ## 🧠 Authors
 
 Vaishnavi, Malya and Kopal
-
 
